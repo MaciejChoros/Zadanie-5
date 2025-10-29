@@ -1,0 +1,38 @@
+﻿@model Zadanie_5.Models.Klient
+
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-warning text-dark">
+            <h3 class="mb-0">Edytuj dane klienta</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="imie" class="form-label">Imię</label>
+                    <input asp-for="imie" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="nazwisko" class="form-label">Nazwisko</label>
+                    <input asp-for="nazwisko" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PESEL" class="form-label">PESEL</label>
+                    <input asp-for="PESEL" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="BirthYear" class="form-label">Rok urodzenia</label>
+                    <input asp-for="BirthYear" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Plec" class="form-label">Płeć (0 = M, 1 = K)</label>
+                    <input asp-for="Plec" class="form-control" />
+                </div>
+
+                <button type="submit" class="btn btn-success mt-2">Zapisz zmiany</button>
+                <a href="/Test/Index" class="btn btn-secondary mt-2">Anuluj</a>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,43 @@
+﻿@model IEnumerable<Zadanie_5.Models.Klient>
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Lista klientów w bazie</h2>
+        <a class="btn btn-primary" href="/Test/Create">
+            Dodaj klienta
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Imię</th>
+                    <th>Nazwisko</th>
+                    <th>PESEL</th>
+                    <th>Rok urodzenia</th>
+                    <th>Płeć</th>
+                    <th>Akcje</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var k in Model)
+                {
+                    <tr>
+                        <td>@k.Id</td>
+                        <td>@k.imie</td>
+                        <td>@k.nazwisko</td>
+                        <td>@k.PESEL</td>
+                        <td>@k.BirthYear</td>
+                        <td>@(k.Plec == 0 ? "Mężczyzna" : "Kobieta")</td>
+                        <td>
+                            <a href="/Test/Edit/@k.Id" class="btn btn-sm btn-warning me-1">Edytuj</a>
+                            <a href="/Test/Delete/@k.Id" class="btn btn-sm btn-danger">Usuń</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
